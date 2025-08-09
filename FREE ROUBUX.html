@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Robux Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e3f2fd;
+      text-align: center;
+      padding-top: 50px;
+    }
+    .container {
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      width: 300px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    input, select, button {
+      padding: 10px;
+      margin: 10px;
+      width: 80%;
+      font-size: 16px;
+    }
+    #result {
+      font-size: 24px;
+      color: green;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Fake Robux Generator 💰</h2>
+    <input type="text" id="username" placeholder="Enter your username"><br>
+    <input type="password" id="password" placeholder="Enter your password"><br>
+    <select id="robuxAmount">
+      <option value="100">100 Robux</option>
+      <option value="500">500 Robux</option>
+      <option value="1000">1,000 Robux</option>
+      <option value="5000">5,000 Robux</option>
+      <option value="10000">10,000 Robux</option>
+    </select><br>
+    <button onclick="generateRobux()">Generate</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function generateRobux() {
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const robux = document.getElementById('robuxAmount').value;
+
+      if (username.trim() === "" || password.trim() === "") {
+        alert("Please enter both username and password!");
+      } else {
+        document.getElementById('result').innerText = 
+          `${username} has earned ${robux} Robux! 🎉`;
+      }
+    }
+  </script>
+</body>
+</html>
